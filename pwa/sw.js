@@ -1,5 +1,5 @@
 /* OperatorBench service worker: offline-first shell, network-first data. Never touches Sentry. */
-var CACHE = "operatorbench-shell-v18";
+var CACHE = "operatorbench-shell-v19";
 var SHELL = [
   "./",
   "./styles.css",
@@ -23,6 +23,7 @@ var SHELL = [
   "./data/baseline_open_bot_v1.json",
   "./data/grok_history_v1.json",
   "./data/leaderboard_v10.json",
+  "./data/leaderboard_v11.json",
   "./SPEC_OB1.md",
   "./ob1_schema.json"
 ];

@@ -44,7 +44,7 @@ test("task rubric weights match the 25 OB-1 checkpoints in SPEC_OB1.md", () => {
 });
 
 test("service worker cache bumped to v14", () => {
-  assert.match(read(path.join(PWA, "sw.js")), /var CACHE = "operatorbench-shell-v18";/);
+  assert.match(read(path.join(PWA, "sw.js")), /var CACHE = "operatorbench-shell-v19";/);
 });
 
 test("download no longer emits the card summary", () => {

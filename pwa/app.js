@@ -60,7 +60,8 @@
     activeTrap: null,
     proofSources: {},
     grokLive: null,
-    leaderboard: null
+    leaderboard: null,
+    tierFilter: "all"
   };
 
   function $(id) { return document.getElementById(id); }
@@ -473,6 +474,7 @@
       n.board_kind = "verified";
       n.board_key = "v" + i;
       n.trajectory_observed = r.trajectory_observed === true;
+      n.tier = r.tier === "free" || r.tier === "paid" ? r.tier : "paid";
       return n;
     }).slice(0, 12);
   }
@@ -483,6 +485,7 @@
       var n = Object.assign({}, r);
       n.board_kind = "local";
       n.board_key = "r" + i;
+      n.tier = "local";
       rows.push(n);
     });
     rows.sort(compareBoard);
@@ -971,7 +974,12 @@
       var b = Object.assign({}, state.baseline, { board_kind: "baseline", board_key: "b0", rank: 1 });
       all.push(b);
     }
-    all.forEach(function (r) {
+    var filter = state.tierFilter || "all";
+    var shown = all.filter(function (r) {
+      if (filter === "all") return true;
+      return r.tier === filter;
+    });
+    shown.forEach(function (r) {
       var tr = document.createElement("tr");
       var mine = isCurrentLocal(r);
       if (mine) {
@@ -983,6 +991,7 @@
       var cells = [
         ["Rank", "#" + r.rank, "num cell-rank"],
         ["Bot", botLabel, "cell-bot"],
+        ["Tier", "", "cell-tier"],
         ["Provider \u00b7 Model \u00b7 Harness", "", "cell-model"],
         ["Cost Eff.", scoreLabel(r.scores.cost_efficiency), "num cost"],
         ["Accuracy", scoreLabel(r.scores.accuracy), "num"],
@@ -996,6 +1005,12 @@
         var td = el("td", c[2], c[1]);
         td.setAttribute("data-label", c[0]);
         if (c[0] === "Bot" && mine) td.appendChild(el("span", "you-tag", "Your bot"));
+        if (c[0] === "Tier") {
+          var tierKey = r.tier === "free" ? "free" : (r.tier === "paid" ? "paid" : "local");
+          var tierText = tierKey === "free" ? "Free Tier" : (tierKey === "paid" ? "Paid API" : "Local run");
+          var badge = el("span", "tier-badge tier-" + tierKey, tierText);
+          td.appendChild(badge);
+        }
         if (c[0] === "Provider \u00b7 Model \u00b7 Harness") {
           var attr = attribution(r);
           var wrap = el("span", "provider-cell");
@@ -1013,7 +1028,24 @@
       });
       body.appendChild(tr);
     });
-    $("runs-empty").hidden = all.length > 0;
+    $("runs-empty").hidden = shown.length > 0;
+    if (!shown.length) $("runs-empty").textContent = filter === "all" ? "No submitted runs yet." : "No runs in this tier yet.";
+    else $("runs-empty").textContent = "No submitted runs yet.";
+  }
+
+  function setTierFilter(tier) {
+    state.tierFilter = tier === "free" || tier === "paid" ? tier : "all";
+    var group = $("tier-filters");
+    if (group) {
+      var buttons = group.querySelectorAll(".tier-pill");
+      for (var i = 0; i < buttons.length; i++) {
+        var on = buttons[i].getAttribute("data-tier") === state.tierFilter;
+        buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) buttons[i].classList.add("is-active");
+        else buttons[i].classList.remove("is-active");
+      }
+    }
+    renderRuns();
   }
 
   // Blank or omitted cost is unknown (null, Pending). Only an explicit 0 or 0.00 is a free run.
@@ -1677,7 +1709,7 @@
       fetchText("./data/prompt_pack_v1.md"),
       fetchJson("./data/baseline_open_bot_v1.json"),
       fetchJson("./data/grok_history_v1.json"),
-      fetchJson("./data/leaderboard_v10.json")
+      fetchJson("./data/leaderboard_v11.json")
     ]).then(function (res) {
       state.tasks = taskList(res[0]);
       state.tasksPending = !state.tasks || (res[0] && (res[0].status === 'pending_data' || res[0].status === 'pending'));
@@ -1716,6 +1748,14 @@
       });
     });
     $("byob-form").addEventListener("submit", submitRun);
+    var tierGroup = $("tier-filters");
+    if (tierGroup) {
+      tierGroup.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest(".tier-pill") : null;
+        if (!btn || !tierGroup.contains(btn)) return;
+        setTierFilter(btn.getAttribute("data-tier"));
+      });
+    }
     wireDetails();
     wireFix();
     wireProvider();

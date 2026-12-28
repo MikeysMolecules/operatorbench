@@ -45,7 +45,7 @@ test("v10 app builds DOM without innerHTML and parses without backtracking regex
   assert.match(app, /Self-reported by bot/);
   assert.match(app, /Rank #" \+ info\.rank \+ " of " \+ info\.total \+ " tested"/);
   assert.match(read(path.join(PWA, "snapshot-card.js")), /run\.rank_label/);
-  assert.match(read(path.join(PWA, "sw.js")), /var CACHE = "operatorbench-shell-v18";/);
+  assert.match(read(path.join(PWA, "sw.js")), /var CACHE = "operatorbench-shell-v19";/);
 });
 
 test("v10 leaderboard data holds only verified rows with proof bundle references", () => {

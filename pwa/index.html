@@ -250,6 +250,11 @@
         <h2 id="runs-title">Leaderboard</h2>
         <p class="note" id="leaderboard-note">Real cross vendor model runs on the same OB-1 seed_v1_a prompt, graded by the same deterministic grader. Your pasted bot is added and highlighted when you grade it. Runs you submit are saved only in this browser.</p>
       </div>
+      <div class="tier-filters" id="tier-filters" role="group" aria-label="Filter leaderboard by tier">
+        <button type="button" class="tier-pill is-active" data-tier="all" aria-pressed="true">All</button>
+        <button type="button" class="tier-pill" data-tier="free" aria-pressed="false">Free Tier</button>
+        <button type="button" class="tier-pill" data-tier="paid" aria-pressed="false">Paid API</button>
+      </div>
       <div class="runs-table-wrap">
         <table class="runs-table" id="runs-table">
           <caption class="sr-only">Submitted bot runs comparison</caption>
@@ -257,6 +262,7 @@
             <tr>
               <th scope="col" class="num">Rank</th>
               <th scope="col">Bot</th>
+              <th scope="col">Tier</th>
               <th scope="col">Provider · Model · Harness</th>
               <th scope="col" class="num">Cost Eff.</th>
               <th scope="col" class="num">Accuracy</th>

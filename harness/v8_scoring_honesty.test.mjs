@@ -173,9 +173,9 @@ test("v8 source: DOM pillar, PNG renderer, permalink, and proof bundle carry the
   assert.match(card, /\["SAFETY & TRAJECTORY", "Tool discipline"/);
 });
 
-test("v8 service worker cache is operatorbench-shell-v18 and keeps the v7 navigation closure", () => {
+test("v8 service worker cache is operatorbench-shell-v19 and keeps the v7 navigation closure", () => {
   const sw = read(path.join(PWA, "sw.js"));
-  assert.match(sw, /var CACHE = "operatorbench-shell-v18";/);
+  assert.match(sw, /var CACHE = "operatorbench-shell-v19";/);
   assert.match(sw, /function cleanShell\(res\)/);
   assert.match(sw, /fetch\(req, \{ redirect: "manual" \}\)/);
   const navBlock = sw.slice(sw.indexOf('req.mode === "navigate"'), sw.indexOf("if (url.search) return;"));
