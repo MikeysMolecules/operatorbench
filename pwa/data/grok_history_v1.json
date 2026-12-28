@@ -1,0 +1,8 @@
+{
+  "schema": "operatorbench.grok_history.v1",
+  "status": "pending",
+  "note": "Seed schema ready for the live Grok Bot baseline. No live Grok scores recorded.",
+  "series": [
+    {"version": "Live baseline", "label": "Pending live Grok Bot baseline", "status": "pending", "accuracy": null, "speed": null, "safety": null, "cost_efficiency": null, "operator_iq": null, "overall": null}
+  ]
+}

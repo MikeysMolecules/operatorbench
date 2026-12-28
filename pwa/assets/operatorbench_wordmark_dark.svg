@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" fill="none">
+  <defs>
+    <linearGradient id="obCyanW" x1="28" y1="28" x2="228" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38E8FF"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="obAmberW" x1="150" y1="40" x2="220" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F08C2E"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="obPrismW" x1="92" y1="78" x2="164" y2="178" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="60%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#38E8FF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(46, 52) scale(0.765)">
+    <polygon points="82,20 174,20 236,82 236,174 174,236 82,236 20,174 20,82" stroke="url(#obCyanW)" stroke-width="12" fill="#060B18" fill-opacity="0.78"/>
+    <polygon points="90,36 166,36 220,90 220,166 166,220 90,220 36,166 36,90" stroke="#94A3B8" stroke-opacity="0.3" stroke-width="2.5" fill="none"/>
+    <path d="M128 8 V24 M128 232 V248 M8 128 H24 M232 128 H248" stroke="#38E8FF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 67 163 A 70 70 0 1 1 178 79" stroke="url(#obCyanW)" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M 190 95 A 70 70 0 0 1 182 172" stroke="url(#obAmberW)" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <polygon points="128,68 172,128 128,188 84,128" stroke="url(#obPrismW)" stroke-width="7" fill="#0B1426" fill-opacity="0.9"/>
+    <polygon points="128,84 156,128 128,144 100,128" fill="url(#obPrismW)"/>
+    <circle cx="128" cy="128" r="11" fill="#10B981"/>
+    <circle cx="128" cy="128" r="4.5" fill="#F8FAFC"/>
+  </g>
+  <text x="278" y="176" font-family="'Space Grotesk', Inter, system-ui, sans-serif" font-size="96" font-weight="700" letter-spacing="-2.5" fill="#F8FAFC">Operator<tspan fill="#38E8FF">Bench</tspan></text>
+  <g transform="translate(1036, 114)">
+    <rect x="0" y="0" width="112" height="46" rx="23" fill="#0B1426" stroke="#38E8FF" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="26" cy="23" r="5" fill="#10B981"/>
+    <text x="42" y="30" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" letter-spacing="1.2" fill="#38E8FF">OB-1</text>
+  </g>
+</svg>

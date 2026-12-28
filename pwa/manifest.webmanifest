@@ -1,0 +1,14 @@
+{
+  "name": "OperatorBench",
+  "short_name": "OperatorBench",
+  "description": "Quick 5 Task Sprint: grade an AI bot on Accuracy, Speed, Safety, Cost Efficiency, and Operator IQ.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#060B18",
+  "background_color": "#060B18",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

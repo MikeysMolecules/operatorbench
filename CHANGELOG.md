@@ -1,0 +1,5 @@
+- 2026-12-27: Wired the OperatorBench brand kit and UI tokens into the local PWA, including the mark, wordmark, co-lockup, OG image, Fix My Bot glow, and snapshot card.
+- 2026-12-27: Added prominent Provider, Model, and Harness attribution on the snapshot card, canvas export, permalink, leaderboard, and submission form.
+- 2026-12-27: Added How We Streamlined It, the OB-1 proof bundle download, Sample data labels, and pinned Sentry with replay sample rates at zero.
+- 2026-12-27: Applied the updated amber COMPANY / PROVIDER bar tokens and recopied the latest OG banner.
+- 2026-12-27: Added the ISU Studio inbound funnel link to the page footer and the exported 1200x630 snapshot PNG footer.

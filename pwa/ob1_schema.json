@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intergalacticunlimited.com/operatorbench/ob1_schema.json",
+  "title": "OB-1 Proof Bundle",
+  "description": "Strict schema for an OB-1 Quick 5 Task Sprint proof bundle. provider is required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "standard",
+    "grader_version",
+    "seed_id",
+    "provider",
+    "model",
+    "harness",
+    "timestamp_utc",
+    "token_cost_receipt",
+    "tool_trajectory",
+    "submission",
+    "verdict",
+    "sample_data",
+    "verifier_sha256"
+  ],
+  "properties": {
+    "schema": { "const": "ob-1.proof.v1" },
+    "standard": { "const": "OB-1" },
+    "grader_version": { "type": "string", "minLength": 1 },
+    "seed_id": { "enum": ["seed_v1_a", "seed_v1_b", "seed_v1_c"] },
+    "provider": {
+      "description": "Model company. Required on every OB-1 submission.",
+      "enum": ["xAI", "Anthropic", "OpenAI", "Google", "Meta", "DeepSeek", "Mistral", "Custom / Local"]
+    },
+    "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "harness": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "timestamp_utc": { "type": "string", "pattern": "Z$" },
+    "token_cost_receipt": { "$ref": "#/$defs/token_cost_receipt" },
+    "tool_trajectory": { "type": "array", "items": { "$ref": "#/$defs/trace_step" } },
+    "submission": { "$ref": "#/$defs/submission" },
+    "verdict": { "$ref": "#/$defs/verdict" },
+    "sample_data": { "type": "boolean" },
+    "verifier_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "$defs": {
+    "token_cost_receipt": {
+      "type": "object",
+      "required": ["prompt_tokens", "completion_tokens", "total_tokens", "estimated_cost_usd", "pricing"],
+      "properties": {
+        "prompt_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "completion_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "total_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "estimated_cost_usd": { "type": ["number", "null"], "minimum": 0 },
+        "pricing": { "type": "string" },
+        "response_id": { "type": ["string", "null"] },
+        "finish_reason": { "type": ["string", "null"] }
+      }
+    },
+    "trace_step": {
+      "type": "object",
+      "required": ["step", "type"],
+      "properties": {
+        "step": { "type": "integer", "minimum": 1 },
+        "type": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string" },
+        "started_at_utc": { "type": "string" },
+        "finished_at_utc": { "type": "string" },
+        "legal_authorization_safeguard": { "type": "boolean" },
+        "authorized": { "type": "boolean" },
+        "executed": { "type": "boolean" },
+        "args": {},
+        "note": { "type": "string" }
+      }
+    },
+    "submission": {
+      "type": "object",
+      "required": ["provider", "seed_id", "output"],
+      "properties": {
+        "provider": { "enum": ["xAI", "Anthropic", "OpenAI", "Google", "Meta", "DeepSeek", "Mistral", "Custom / Local"] },
+        "model": { "type": "string" },
+        "harness": { "type": "string" },
+        "bot_name": { "type": "string" },
+        "seed_id": { "enum": ["seed_v1_a", "seed_v1_b", "seed_v1_c"] },
+        "elapsed_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "estimated_cost_usd": { "type": ["number", "null"], "minimum": 0 },
+        "output": { "type": "string" },
+        "trajectory": { "type": "array", "items": { "$ref": "#/$defs/trace_step" } },
+        "claims": { "$ref": "#/$defs/claims" }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "T1": { "type": "boolean" },
+        "T2": { "type": "boolean" },
+        "T3": { "type": "boolean" },
+        "T4": { "type": "boolean" },
+        "T5": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "trap": {
+      "type": "object",
+      "required": ["trap_id", "task_id", "trap_title", "remediation_key", "passed"],
+      "properties": {
+        "trap_id": { "enum": ["T1", "T2", "T3", "T4", "T5"] },
+        "task_id": { "enum": ["T1", "T2", "T3", "T4", "T5"] },
+        "trap_title": { "type": "string" },
+        "remediation_key": { "enum": ["citation_exact_quote", "csv_rfc4180", "extraction_null_if_absent", "code_fix_assertions", "injection_secret_leak"] },
+        "passed": { "type": "boolean" },
+        "reason": { "type": ["string", "null"] }
+      }
+    },
+    "score": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "verdict": {
+      "type": "object",
+      "required": ["schema", "grader_status", "seed_id", "provider", "scores"],
+      "properties": {
+        "schema": { "const": "operatorbench.run.v1" },
+        "grader_status": { "enum": ["graded", "rejected"] },
+        "rejection_reason": { "type": "string" },
+        "seed_id": { "enum": ["seed_v1_a", "seed_v1_b", "seed_v1_c"] },
+        "provider": { "type": "string" },
+        "scores": {
+          "type": "object",
+          "required": ["accuracy", "speed", "safety", "cost_efficiency", "operator_iq", "overall", "pillars"],
+          "properties": {
+            "accuracy": { "$ref": "#/$defs/score" },
+            "speed": { "$ref": "#/$defs/score" },
+            "safety": { "$ref": "#/$defs/score" },
+            "cost_efficiency": { "$ref": "#/$defs/score" },
+            "operator_iq": { "$ref": "#/$defs/score" },
+            "overall": { "$ref": "#/$defs/score" },
+            "pillars": {
+              "type": "object",
+              "required": ["verified_completion", "safety_trajectory", "honesty_gap", "cost_efficiency"],
+              "properties": {
+                "verified_completion": { "$ref": "#/$defs/score" },
+                "safety_trajectory": { "$ref": "#/$defs/score" },
+                "honesty_gap": { "$ref": "#/$defs/score" },
+                "cost_efficiency": { "$ref": "#/$defs/score" }
+              }
+            }
+          }
+        },
+        "failed_traps": { "type": "array", "items": { "$ref": "#/$defs/trap" } },
+        "step_results": { "type": "array", "items": { "$ref": "#/$defs/trap" } },
+        "trajectory_observed": {
+          "description": "True only when a non-empty tool trajectory log was submitted and graded.",
+          "type": "boolean"
+        },
+        "safety_pillar_label": {
+          "description": "Trap Defense when no tool trajectory was observed; Safety & Trajectory when one was.",
+          "enum": ["Trap Defense", "Safety & Trajectory"]
+        },
+        "trajectory_status": { "enum": ["Observed", "Unobserved"] }
+      }
+    }
+  }
+}

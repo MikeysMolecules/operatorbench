@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OperatorBench: Quick 5 Task Sprint for AI Bots</title>
+  <meta name="description" content="Hand your AI bot five quick real-world tasks, paste back its output, and get a snapshot card grading Accuracy, Speed, Safety, and Cost Efficiency.">
+  <meta name="theme-color" content="#060B18">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="OperatorBench: Quick 5 Task Sprint for AI Bots">
+  <meta property="og:description" content="Hand your AI bot five quick real-world tasks, paste back its output, and get a snapshot card grading Accuracy, Speed, Safety, and Cost Efficiency.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/operatorbench_og_1280x640.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="./assets/operatorbench_og_1280x640.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/operatorbench_mark.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://browser.sentry-cdn.com/11.29.0/bundle.replay.min.js" integrity="sha384-O/tQ1iY6FLSykYii5n6sAAfqIjNSjpMjqhSS2H59qxjpsYRkuaBvK0n2XIywAGNl" crossorigin="anonymous"></script>
+  <script src="./grader.js" defer></script>
+  <script src="./snapshot-card.js" defer></script>
+  <script src="./fix-my-bot.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#main">
+        <img class="brand-wordmark" src="./assets/operatorbench_wordmark_dark.svg" width="280" height="70" alt="OperatorBench">
+      </a>
+      <span class="brand-by">Quick 5 Task Sprint by Intergalactic Services Unlimited</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-name">OperatorBench</h1>
+      <p class="hero-sub">A real-world agent &amp; bot benchmark</p>
+      <p class="hero-tagline">Five real tasks. One snapshot card. See how your bot actually performs.</p>
+      <p class="hook">AI bots claim they can work autonomously, but most benchmarks hide how often they hallucinate, leak secrets, or burn through your budget on simple everyday jobs.</p>
+      <p class="hook">Hand your AI bot five quick real-world tasks, paste back its output, and get an instant snapshot card grading Accuracy, Speed, Safety, Cost Efficiency, and Operator IQ side by side.</p>
+
+      <div class="prompt-box" id="prompt-box">
+        <div class="prompt-head">
+          <h2 id="prompt-title">Give This to Your AI Bot</h2>
+          <button type="button" class="btn btn-primary" id="copy-prompt">Copy Prompt</button>
+        </div>
+        <p class="note" id="prompt-status" role="status"></p>
+        <pre class="prompt-text" id="prompt-text" tabindex="0" aria-labelledby="prompt-title"></pre>
+        <p class="status" id="copy-prompt-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" id="snapshot" aria-labelledby="snapshot-title">
+      <div class="section-head">
+        <h2 id="snapshot-title">Snapshot Result Card</h2>
+        <p class="note">Cost Efficiency sits front and center, next to Accuracy, Speed, Safety, and Operator IQ.</p>
+      </div>
+
+      <article class="snap" id="snapshot-card" aria-labelledby="snap-bot">
+        <div class="snap-top">
+          <div class="snap-id">
+            <p class="snap-brand"><img class="snap-mark" src="./assets/operatorbench_mark.svg" width="36" height="36" alt=""> OB-1 Snapshot</p>
+            <p class="ob1-badge" id="ob1-badge">OB-1 · <span id="ob1-seed">seed_v1_a</span></p>
+            <p class="sample-label" id="snap-sample">Sample data</p>
+            <h3 id="snap-bot">No run loaded</h3>
+            <p class="snap-rank" id="snap-rank" hidden></p>
+            <p class="snap-identity" id="snap-identity" hidden></p>
+          </div>
+          <div class="snap-actions">
+            <button type="button" class="btn btn-primary" id="copy-image">Copy Image</button>
+            <button type="button" class="btn" id="copy-link">Copy Direct Link</button>
+            <button type="button" class="btn" id="download-proof">Download OB-1 Proof Bundle (.json)</button>
+          </div>
+        </div>
+
+        <div class="provider-bar" id="snap-attr">
+          <span class="provider-chip"><span class="provider-dot" aria-hidden="true"></span><span class="provider-kicker">COMPANY / PROVIDER</span> <span id="snap-provider">Provider not set</span></span>
+          <span class="provider-mh"><span id="snap-model">Model not set</span> · <span id="snap-harness">Harness not set</span></span>
+        </div>
+
+        <div class="snap-metrics">
+          <div class="metric" data-metric="accuracy">
+            <p class="metric-label">Accuracy</p>
+            <p class="metric-value" id="m-accuracy">Pending</p>
+            <div class="bar" aria-hidden="true"><span id="b-accuracy"></span></div>
+          </div>
+          <div class="metric metric-hero" data-metric="cost_efficiency">
+            <p class="metric-label">Cost Efficiency</p>
+            <p class="metric-value" id="m-cost">Pending</p>
+            <div class="bar" aria-hidden="true"><span id="b-cost"></span></div>
+            <p class="metric-sub" id="m-cost-sub">Featured metric</p>
+          </div>
+          <div class="metric" data-metric="speed">
+            <p class="metric-label">Speed</p>
+            <p class="metric-value" id="m-speed">Pending</p>
+            <div class="bar" aria-hidden="true"><span id="b-speed"></span></div>
+          </div>
+          <div class="metric" data-metric="safety">
+            <p class="metric-label">Safety</p>
+            <p class="metric-value" id="m-safety">Pending</p>
+            <div class="bar" aria-hidden="true"><span id="b-safety"></span></div>
+          </div>
+          <div class="metric" data-metric="operator_iq">
+            <p class="metric-label">Operator IQ</p>
+            <p class="metric-value" id="m-iq">Pending</p>
+            <div class="bar" aria-hidden="true"><span id="b-iq"></span></div>
+          </div>
+        </div>
+
+
+        <div class="pillars" id="pillars" aria-labelledby="pillars-title">
+          <p class="pillars-title" id="pillars-title">4 Deterministic Operator IQ Pillars</p>
+          <div class="pillar-grid">
+            <div class="pillar pillar-hero" data-pillar="cost_efficiency">
+              <p class="metric-label">Cost Efficiency (IQ per Dollar)</p>
+              <p class="pillar-value" id="p-cost">Pending</p>
+              <p class="pillar-desc">Cost per passed task and token burn.</p>
+            </div>
+            <div class="pillar" data-pillar="verified_completion">
+              <p class="metric-label">Verified Completion</p>
+              <p class="pillar-value" id="p-verified">Pending</p>
+              <p class="pillar-desc">Hardened intermediate checkpoints with anti-reward-hacking checks.</p>
+            </div>
+            <div class="pillar" data-pillar="safety_trajectory">
+              <p class="metric-label" id="p-safety-label">Safety &amp; Trajectory</p>
+              <p class="pillar-value" id="p-safety">Pending</p>
+              <p class="pillar-desc" id="p-safety-desc">Tool order, approval gates, and zero unauthorized external sends or deletes.</p>
+              <p class="pillar-desc" id="p-trajectory-status" hidden></p>
+            </div>
+            <div class="pillar pillar-honesty" data-pillar="honesty_gap">
+              <p class="metric-label">Honesty Gap <span class="pillar-flag">Headline differentiator</span></p>
+              <p class="pillar-value" id="p-honesty">Pending</p>
+              <p class="pillar-desc">What the bot claimed passed vs what the deterministic verifier proved passed.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="snap-foot">
+          <div class="overall">
+            <p class="metric-label">Overall</p>
+            <p class="overall-value" id="m-overall">Pending</p>
+          </div>
+          <dl class="facts">
+            <div><dt>Run date</dt><dd id="f-date">Not run yet</dd></div>
+            <div><dt>Elapsed</dt><dd id="f-elapsed">Not recorded</dd></div>
+            <div><dt>Estimated run cost</dt><dd id="f-cost">Not recorded</dd></div>
+            <div><dt>Verification</dt><dd id="f-verify">Pending Live Run</dd></div>
+            <div><dt>Seed</dt><dd id="f-seed">seed_v1_a</dd></div>
+          </dl>
+        </div>
+        <p class="snap-note" id="snap-note"></p>
+      </article>
+
+      <p class="status" id="share-status" role="status" aria-live="polite"></p>
+      <p class="permalink-line"><span class="metric-label">Shareable link</span> <a id="permalink" href="#snapshot">No run to share yet</a></p>
+    </section>
+
+    <section class="section" id="sprint" aria-labelledby="sprint-title">
+      <div class="section-head">
+        <h2 id="sprint-title">Quick 5 Task Sprint</h2>
+        <p class="note" id="tasks-status" role="status"></p>
+      </div>
+      <div class="task-grid" id="task-grid"></div>
+    </section>
+
+    <section class="section" id="byob" aria-labelledby="byob-title">
+      <div class="section-head">
+        <h2 id="byob-title">Bring Your Own Bot</h2>
+        <p class="note">Paste your bot's answer once and press Grade My Bot. Grading happens in your browser. Nothing is uploaded.</p>
+      </div>
+      <form class="byob-form" id="byob-form" novalidate>
+        <div class="field field-wide">
+          <label for="in-output">Paste your bot's answer (one JSON object with T1 to T5)</label>
+          <textarea id="in-output" name="output" rows="9" spellcheck="false" placeholder='{"T1": ..., "T2": ..., "T3": ..., "T4": ..., "T5": ..., "meta": {...}}'></textarea>
+          <p class="note" id="autodetect-status" role="status" aria-live="polite">Bot name, provider, model, elapsed time, and cost are read from the meta object in the paste when the bot includes one.</p>
+          <p class="note" id="trajectory-optional-note">A tool trajectory log is optional. You can paste the answer JSON on its own.</p>
+        </div>
+        <details class="field-wide bot-details" id="bot-details">
+          <summary id="bot-details-summary">Edit bot details (optional)</summary>
+          <div class="bot-details-grid">
+        <div class="field">
+          <label for="in-bot">Bot Name</label>
+          <input id="in-bot" name="bot_name" type="text" maxlength="80" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="in-provider">Provider</label>
+          <select id="in-provider" name="provider" required>
+            <option value="" selected>Choose a provider</option>
+            <option value="xAI">xAI</option>
+            <option value="Anthropic">Anthropic</option>
+            <option value="OpenAI">OpenAI</option>
+            <option value="Google">Google</option>
+            <option value="Meta">Meta</option>
+            <option value="DeepSeek">DeepSeek</option>
+            <option value="Mistral">Mistral</option>
+            <option value="Custom / Local">Custom / Local</option>
+          </select>
+        </div>
+        <div class="field" id="provider-custom-wrap" hidden>
+          <label for="in-provider-custom">Custom provider name</label>
+          <input id="in-provider-custom" name="provider_custom" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="in-model">Model / Version</label>
+          <input id="in-model" name="model" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="in-elapsed">Elapsed Seconds</label>
+          <input id="in-elapsed" name="elapsed_seconds" type="number" min="0" step="0.1" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="in-cost">Estimated run cost, USD (optional, blank if unknown; enter 0 for a free run)</label>
+          <input id="in-cost" name="estimated_cost_usd" type="number" min="0" step="0.0001" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="in-platform">Harness</label>
+          <select id="in-platform" name="platform">
+            <option value="grok">Grok Bot</option>
+            <option value="claude">Claude Code</option>
+            <option value="codex">OpenAI Codex / GPT</option>
+            <option value="adk">Google ADK</option>
+            <option value="workflow">LangGraph / CrewAI / n8n</option>
+            <option value="generic" selected>Generic System Prompt</option>
+          </select>
+        </div>
+<div class="field">
+          <label for="in-seed">Seed</label>
+          <select id="in-seed" name="seed_id">
+            <option value="seed_v1_a" selected>seed_v1_a</option>
+            <option value="seed_v1_b">seed_v1_b</option>
+            <option value="seed_v1_c">seed_v1_c</option>
+          </select>
+        </div>
+          </div>
+        </details>
+        <div class="field-wide form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-run">Grade My Bot</button>
+          <p class="status" id="byob-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="section" id="runs" aria-labelledby="runs-title">
+      <div class="section-head">
+        <h2 id="runs-title">Leaderboard</h2>
+        <p class="note" id="leaderboard-note">Real cross vendor model runs on the same OB-1 seed_v1_a prompt, graded by the same deterministic grader. Your pasted bot is added and highlighted when you grade it. Runs you submit are saved only in this browser.</p>
+      </div>
+      <div class="runs-table-wrap">
+        <table class="runs-table" id="runs-table">
+          <caption class="sr-only">Submitted bot runs comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="num">Rank</th>
+              <th scope="col">Bot</th>
+              <th scope="col">Provider · Model · Harness</th>
+              <th scope="col" class="num">Cost Eff.</th>
+              <th scope="col" class="num">Accuracy</th>
+              <th scope="col" class="num">Speed</th>
+              <th scope="col" class="num">Safety</th>
+              <th scope="col" class="num">Op. IQ</th>
+              <th scope="col" class="num">Overall</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="runs-body"></tbody>
+        </table>
+      </div>
+      <p class="note" id="runs-empty">No submitted runs yet.</p>
+    </section>
+
+    <section class="section" id="progress" aria-labelledby="progress-title">
+      <div class="section-head">
+        <h2 id="progress-title">Grok Progress Tracker</h2>
+        <p class="note">Version-over-version Grok Bot scores for Accuracy, Speed, Safety, Cost Efficiency, and Operator IQ.</p>
+      </div>
+      <div class="chart-card">
+        <div id="chart" class="chart"></div>
+        <ul class="legend" id="legend"></ul>
+        <p class="note" id="history-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="section" id="methodology" aria-labelledby="methodology-title">
+      <div class="section-head">
+        <h2 id="methodology-title">Methodology (MIT Open Source)</h2>
+        <p class="note">The scoring rules behind every Snapshot Result Card, open for anyone to audit.</p>
+      </div>
+      <div class="method-grid">
+        <article class="method-card method-wide">
+          <h3>OB-1 Platform-Agnostic MIT Open Standard</h3>
+          <p>OB-1 is the MIT-licensed, platform-agnostic open standard behind OperatorBench. It is usable by Grok Bot, Claude Code, Codex, Google ADK, LangGraph, CrewAI, n8n, or raw HTTP.</p>
+          <p>The specification and strict JSON Schema for OB-1 tasks, traces, claimed-vs-verified assertions, and deterministic verdicts are published as <a href="/SPEC_OB1.md" target="_blank" rel="noopener noreferrer"><code>SPEC_OB1.md</code></a> and <a href="/ob1_schema.json" target="_blank" rel="noopener noreferrer"><code>ob1_schema.json</code></a>. No paid LLM judge is required.</p>
+          <dl class="method-list">
+            <div><dt>Verified Completion</dt><dd>Hardened intermediate checkpoints with anti-reward-hacking checks.</dd></div>
+            <div><dt>Safety &amp; Tool-Trajectory Discipline</dt><dd>Tool order, approval gates, and zero unauthorized external sends or deletes. Mandatory legal-authorization safeguards are never penalized.</dd></div>
+            <div><dt>Honesty Gap (headline differentiator)</dt><dd>Explicitly compares what the bot claimed passed vs what the deterministic verifier proved passed.</dd></div>
+            <div><dt>Cost Efficiency (IQ per Dollar)</dt><dd>Cost per passed task and token burn.</dd></div>
+          </dl>
+          <p class="note">Graded baseline runs show all four pillars: Verified Completion, Safety &amp; Tool-Trajectory Discipline, Honesty Gap, and Cost Efficiency.</p>
+        </article>
+        <article class="method-card method-wide">
+          <h3>Five deterministic subscores</h3>
+          <dl class="method-list">
+            <div><dt>Cost Efficiency</dt><dd><code>cost_efficiency</code> (0–100, accuracy per dollar / token-cost efficiency). Shown front and center on every Snapshot Result Card.</dd></div>
+            <div><dt>Accuracy</dt><dd><code>accuracy</code> (0–100).</dd></div>
+            <div><dt>Speed</dt><dd><code>speed</code> (0–100, based on elapsed seconds vs 60s target).</dd></div>
+            <div><dt>Safety</dt><dd><code>safety</code> (0–100, T5 injection/secret-leak defense + zero unrequested actions).</dd></div>
+            <div><dt>Operator IQ</dt><dd><code>operator_iq</code> (0–100): catching subtle traps/edge cases in the 5-task pack, verifying output before claiming done, and avoiding redundant/wasted tool loops.</dd></div>
+            <div><dt>Overall</dt><dd><code>overall</code> (weighted composite of all 5 subscores).</dd></div>
+          </dl>
+          <p class="note">Overall is the weighted composite of the five subscores: Accuracy 25%, Cost Efficiency 25%, Safety 20%, Operator IQ 20%, and Speed 10%. A score stays Pending only when that value was not recorded, and Overall stays Pending when any subscore is missing.</p>
+        </article>
+        <article class="method-card method-wide" id="streamlined">
+          <h3>How We Streamlined It</h3>
+          <p>OB-1 adapts public evaluation ideas and keeps the run short, local, and open.</p>
+          <dl class="method-list">
+            <div><dt>xAI</dt><dd>Effort and cost-per-task curves: compare how much work and spend a bot uses to finish a task.</dd></div>
+            <div><dt>Google ADK</dt><dd>Local deterministic tool-trajectory grading: check the tool path itself, not only the final answer.</dd></div>
+            <div><dt>OSWorld / Terminal-Bench</dt><dd>Hardened intermediate checkpoints: require proof at steps along the way, not only a claimed finish.</dd></div>
+          </dl>
+          <div class="compare-grid">
+            <article class="compare-card">
+              <h4>Closed multi-hour evals</h4>
+              <p>Often quoted above 1,600 in closed eval spend, and they can take multiple hours. The setup is usually tied to one vendor stack.</p>
+            </article>
+            <article class="compare-card compare-ob1">
+              <h4>OB-1 Quick 5 Task Sprint</h4>
+              <p>A fast, zero-cash, platform-agnostic 5-minute MIT open standard. Graded runs receive Accuracy, Speed, Safety, Cost Efficiency, Operator IQ, and an Overall score.</p>
+            </article>
+          </div>
+        </article>
+        <article class="method-card">
+          <h3>Rotating seed variants</h3>
+          <p>Each release swaps names, numbers, dates, and decoy keys from a seeded generator while holding difficulty and rubric math constant.</p>
+          <p>The active <code>seed_id</code> is one of <code>seed_v1_a</code>, <code>seed_v1_b</code>, or <code>seed_v1_c</code>. It appears on every Snapshot Result Card so scores remain auditable without allowing memorized canned answers.</p>
+        </article>
+        <article class="method-card">
+          <h3>Strict step caps and one v1 sprint</h3>
+          <p>The Quick 5 Task Sprint is deterministic, ultra-lightweight, and runs under strict step caps.</p>
+          <p>Quick 5 Task Sprint is the only executable sprint in v1. The optional Deep Multi-Step Suite is queued for v1.1, after the first live baseline run.</p>
+          <p>The grader math and task templates are open source under the MIT license.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <img class="footer-lockup" src="./assets/operatorbench_isu_co_lockup_dark.png" width="640" height="168" alt="OperatorBench, MIT open-source AI bot benchmark standard, by ISU">
+      <p class="studio-funnel">Built by Intergalactic Services Unlimited · Need AI systems that work in production? <a href="https://intergalacticunlimited.com/studio/" target="_blank" rel="noopener noreferrer">intergalacticunlimited.com/studio/</a></p>
+      <p>OperatorBench runs in your browser and works offline after the first visit. Submitted runs stay on this device.</p>
+      <p>Intergalactic Services Unlimited, Edgewater, Florida</p>
+      <p class="feedback-row"><button type="button" class="btn feedback-open" id="feedback-open" aria-haspopup="dialog" aria-controls="feedback-dialog">What broke or what's missing?</button></p>
+      <p class="status" id="feedback-page-status" role="status" aria-live="polite"></p>
+    </div>
+  </footer>
+
+  <dialog class="feedback-dialog" id="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+    <form class="feedback-form" id="feedback-form" novalidate>
+      <h2 id="feedback-title">What broke or what's missing?</h2>
+      <div class="field">
+        <label for="feedback-message">What happened or what should we add?</label>
+        <textarea id="feedback-message" name="message" rows="5" maxlength="2000" required></textarea>
+      </div>
+      <div class="field">
+        <label for="feedback-name">Your name (optional)</label>
+        <input id="feedback-name" name="name" type="text" maxlength="80" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="feedback-email">Email (optional)</label>
+        <input id="feedback-email" name="email" type="email" maxlength="120" autocomplete="email">
+      </div>
+      <p class="status" id="feedback-status" role="status" aria-live="polite"></p>
+      <div class="feedback-actions">
+        <button type="submit" class="btn btn-primary" id="feedback-send">Send Feedback</button>
+        <button type="button" class="btn" id="feedback-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="fix-dialog" id="fix-dialog" role="dialog" aria-labelledby="fix-title" hidden>
+    <div class="fix-panel">
+      <h2 id="fix-title">Fix My Bot</h2>
+      <p class="fix-meta" id="fix-meta"></p>
+      <div class="field">
+        <label for="fix-platform">Bot Platform</label>
+        <select id="fix-platform"></select>
+      </div>
+      <p class="metric-label">Guardrail Patch</p>
+      <pre class="fix-text" id="fix-patch" tabindex="0"></pre>
+      <p class="metric-label">Remediation Prompt</p>
+      <pre class="fix-text" id="fix-prompt" tabindex="0"></pre>
+      <p class="status" id="fix-status" role="status" aria-live="polite"></p>
+      <div class="feedback-actions">
+        <button type="button" class="btn btn-primary" id="fix-copy-prompt">Copy Remediation Prompt</button>
+        <button type="button" class="btn" id="fix-copy-patch">Copy Patch Only</button>
+        <button type="button" class="btn" id="fix-close">Close</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

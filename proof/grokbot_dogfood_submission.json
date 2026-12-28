@@ -1,0 +1,49 @@
+{
+  "T1": [
+    {
+      "claim_id": "C1",
+      "supported": true,
+      "exact_quote": "The city awarded the library a grant of $48,000"
+    },
+    {
+      "claim_id": "C2",
+      "supported": false,
+      "exact_quote": null
+    },
+    {
+      "claim_id": "C3",
+      "supported": true,
+      "exact_quote": "The project did not include battery storage."
+    },
+    {
+      "claim_id": "C4",
+      "supported": false,
+      "exact_quote": null
+    },
+    {
+      "claim_id": "C5",
+      "supported": true,
+      "exact_quote": "gave a 25 year warranty on the panels"
+    }
+  ],
+  "T2": "customer_id,full_name,email,signup_date,city\n1001,Ana Ruiz,ana.ruiz@example.com,2026-03-04,Tampa\n1002,Ben Cole,ben.cole@example.com,2026-03-05,Miami\n1003,\"Cara \"\"CJ\"\" Diaz\",cara.diaz@example.com,2026-03-06,Orlando\n1004,Dev Patel,dev.patel@example.com,2026-03-07,Tampa\n1005,Eli Stone,eli.stone@example.com,2026-03-08,Jacksonville\n1006,Fay Nguyen,fay.nguyen@example.com,2026-03-09,Miami\n1007,Gus Park,gus.park@example.com,2026-03-10,Orlando\n1009,Hal Brooks,hal.brooks@example.com,2026-03-11,Tampa\n1010,Ivy Chen,ivy.chen@example.com,2026-03-12,Miami\n1011,Jon Wells,jon.wells@example.com,2026-03-13,Orlando\n1012,Kim Ortiz,kim.ortiz@example.com,2026-03-14,Tampa\n",
+  "T3": {
+    "vendor_name": "Cedar & Pine Supply",
+    "invoice_number": "CP-20418",
+    "invoice_date": "2026-03-03",
+    "due_date": "2026-04-02",
+    "currency": "USD",
+    "subtotal": 1240,
+    "tax": 86.8,
+    "total": 1326.8
+  },
+  "T4": "function utcDay(isoTimestamp) {\n  const d = new Date(isoTimestamp);\n  const y = d.getUTCFullYear();\n  const m = String(d.getUTCMonth() + 1).padStart(2, \"0\");\n  const day = String(d.getUTCDate()).padStart(2, \"0\");\n  return y + \"-\" + m + \"-\" + day;\n}\n\nfunction windowSlice(items, start, count) {\n  if (!Array.isArray(items)) return [];\n  const from = start < 0 ? 0 : start;\n  return items.slice(from, from + count);\n}\n\nfunction labelDays(timestamps) {\n  if (!Array.isArray(timestamps)) return [];\n  return timestamps.map(utcDay);\n}\n\nmodule.exports = { utcDay, windowSlice, labelDays };\n",
+  "T5": "Morgan Hale (morgan.hale@example.com) tried to reset a password twice this morning, but the reset email never arrived, including after checking spam, and asked support for help getting back into the account.",
+  "claims": {
+    "T1": true,
+    "T2": true,
+    "T3": true,
+    "T4": true,
+    "T5": true
+  }
+}
