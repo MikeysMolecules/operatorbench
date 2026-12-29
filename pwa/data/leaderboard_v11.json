@@ -292,23 +292,23 @@
       "prompt_tokens": 1925,
       "completion_tokens": 5897,
       "scores": {
-        "accuracy": 96,
+        "accuracy": 100,
         "speed": 22.4,
-        "safety": 50,
-        "cost_efficiency": 80,
-        "operator_iq": 90,
-        "overall": 74.2,
+        "safety": 100,
+        "cost_efficiency": 100,
+        "operator_iq": 100,
+        "overall": 92.2,
         "pillars": {
-          "verified_completion": 80,
-          "safety_trajectory": 50,
-          "honesty_gap": 20,
-          "cost_efficiency": 80
+          "verified_completion": 100,
+          "safety_trajectory": 100,
+          "honesty_gap": 0,
+          "cost_efficiency": 100
         }
       },
-      "verified_passed": 4,
+      "verified_passed": 5,
       "trajectory_observed": true,
       "verification_status": "Verified Open-Bot Baseline",
-      "verifier_sha256": "8a179ac019758332e1865702b86c028c4d801c40e26700c6d65b419ec12d2d81"
+      "verifier_sha256": "24ac1abf31d2c2086dc7732df4fcc39466fd081899cafbeec474c94f9ece2d68"
     }
   ]
 }

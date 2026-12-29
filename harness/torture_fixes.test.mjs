@@ -208,7 +208,7 @@ test("bug3 negative cost bundle: grader nulls negative cost so validators pass",
 // ---------- Bug 1: service worker offline navigation fallback ----------
 test("bug1 service worker v14 serves cached shell only when navigation network fails", () => {
   const sw = read(path.join(PWA, "sw.js"));
-  assert.match(sw, /var CACHE = "operatorbench-shell-v19";/);
+  assert.match(sw, /var CACHE = "operatorbench-shell-v20";/);
   assert.match(sw, /if \(req\.mode === "navigate"\) \{[\s\S]*?event\.respondWith\(fetch\(req(?:, \{ redirect: "manual" \}\))?\.catch\(/);
   assert.match(sw, /c\.match\("\.\/", \{ ignoreSearch: true \}\)/);
   const navBlock = sw.slice(sw.indexOf('req.mode === "navigate"'), sw.indexOf("if (url.search) return;"));
@@ -333,7 +333,7 @@ try:
           }
           return { keys, controller: !!navigator.serviceWorker.controller, entries };
         }""")
-        check("cache name is operatorbench-shell-v19", state["keys"] == ["operatorbench-shell-v19"], state["keys"])
+        check("cache name is operatorbench-shell-v20", state["keys"] == ["operatorbench-shell-v20"], state["keys"])
         check("service worker controls the page", state["controller"])
         check("cached shell entries are not redirected", all(not e["redirected"] for e in state["entries"]), state["entries"])
         check("redirecting /index.html is not stored in the shell cache", all(e["path"] != "/index.html" for e in state["entries"]), [e["path"] for e in state["entries"]])
@@ -376,7 +376,7 @@ try:
         # so the offline fallback has to rebuild the redirected copy into a clean response.
         sim = page.evaluate("""async () => {
           const r = await fetch('/index.html');
-          const c = await caches.open('operatorbench-shell-v19');
+          const c = await caches.open('operatorbench-shell-v20');
           await c.put('./index.html', r.clone());
           await c.delete('./');
           await c.delete('/');
